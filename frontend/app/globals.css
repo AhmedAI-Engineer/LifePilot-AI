@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root { --bg:#101113; --panel:#17191c; --raised:#1f2226; --line:#2b2f35; --text:#eceae4; --muted:#969aa2;
+  --accent:#c9f26b; --on-accent:#14180a; --warn:#ffb454; --bad:#ff7a70; --cool:#6fd3c7; color-scheme:dark; }
+:root[data-theme="light"] { --bg:#f5f4f0; --panel:#fff; --raised:#eeede8; --line:#deddd6; --text:#17181a; --muted:#63666d;
+  --accent:#466b00; --on-accent:#fff; --warn:#96560a; --bad:#b3261e; --cool:#0d6f66; color-scheme:light; }
+
+@theme inline { --color-bg:var(--bg); --color-panel:var(--panel); --color-raised:var(--raised); --color-line:var(--line);
+  --color-fg:var(--text); --color-muted:var(--muted); --color-accent:var(--accent); --color-on-accent:var(--on-accent);
+  --color-warn:var(--warn); --color-bad:var(--bad); --color-cool:var(--cool);
+  --font-sans:"Instrument Sans Variable",system-ui,sans-serif; --font-display:"Instrument Serif",Georgia,serif; }
+
+body { background: radial-gradient(90rem 40rem at 75% -15%, color-mix(in srgb, var(--cool) 11%, transparent), transparent 70%), var(--bg);
+  color: var(--text); font-family: var(--font-sans); min-height: 100dvh; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card { background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 18px; backdrop-filter: blur(14px); }
+.input { width: 100%; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: .55rem .75rem; font-size: .9rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: 10px; padding: .45rem .8rem;
+  font-size: .85rem; font-weight: 500; border: 1px solid var(--line); background: var(--raised); transition: transform .12s, filter .12s; cursor: pointer; }
+.btn:hover:not(:disabled) { filter: brightness(1.15); } .btn:active:not(:disabled) { transform: scale(.97); } .btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.btn-danger { color: var(--bad); }
+.rise { animation: rise .25s ease-out; } @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
